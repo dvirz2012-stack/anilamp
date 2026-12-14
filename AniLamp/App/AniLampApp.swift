@@ -1,7 +1,9 @@
-//
-//  AniLampApp.swift
-//  AniLamp
-//
-//  Created by משפחה on 14/12/2026.
-//
+import SwiftUI
+
+@main
+struct AniLampApp: App {
+    var body: some Scene {
+        WindowGroup { ContentView() }
+    }
+}
 

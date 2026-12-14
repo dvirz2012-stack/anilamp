@@ -1,7 +1,93 @@
-//
-//  CameraManager.swift
-//  AniLamp
-//
-//  Created by משפחה on 14/12/2026.
-//
+import AVFoundation
+import SwiftUI
+import Combine
 
+final class CameraManager: ObservableObject {
+    let captureSession = AVCaptureSession()
+    
+    private let sessionQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp")
+    private let videoOutput = AVCaptureVideoDataOutput()
+    private var isConfigured = false
+    
+    @Published var isPermissionDenied = false
+    
+    var isAuthorized: Bool {
+        get async {
+            let status = AVCaptureDevice.authorizationStatus(for: .video)
+            var isAuthorized = status == .authorized
+            
+            if status == .notDetermined {
+                isAuthorized = await AVCaptureDevice.requestAccess(for: .video)
+            }
+            
+            return isAuthorized
+            
+        }
+    }
+    
+    func setUpCaptureSession() async {
+        guard await isAuthorized else {
+            await MainActor.run {
+                self.isPermissionDenied = true
+            }
+            print("[Camera] Permission denied")
+            return
+        }
+        
+        await withCheckedContinuation { continuation in
+            sessionQueue.async { [weak self] in
+                self?.configureSession()
+                continuation.resume()
+            }
+        }
+    }
+    
+    private func configureSession() {
+        guard !isConfigured else {
+            return
+        }
+        
+        captureSession.beginConfiguration()
+        defer { captureSession.commitConfiguration() }
+        
+        captureSession.sessionPreset = .hd1280x720
+        
+        guard let videoDevice = AVCaptureDevice.default(for: .video),
+              let videoInput = try? AVCaptureDeviceInput(device: videoDevice),
+              captureSession.canAddInput(videoInput) else {
+            print("[Camera] Can't add input")
+            return
+        }
+        
+        captureSession.addInput(videoInput)
+    
+        guard captureSession.canAddOutput(videoOutput) else {
+            print("[Camera] Can't add output")
+            return
+        }
+        captureSession.addOutput(videoOutput)
+        videoOutput.alwaysDiscardsLateVideoFrames = true
+        if let connection = videoOutput.connection(with: .video) {
+            if connection.isVideoMirroringSupported {
+                connection.automaticallyAdjustsVideoMirroring = false
+                connection.isVideoMirrored = false
+            }
+        }
+        
+        isConfigured = true
+    }
+    
+    func startSession() {
+        sessionQueue.async { [weak self] in
+            guard let self, self.isConfigured, !self.captureSession.isRunning else { return }
+            self.captureSession.startRunning()
+        }
+    }
+    
+    func stopSession() {
+        sessionQueue.async { [weak self] in
+            guard let self, self.captureSession.isRunning else { return }
+            self.captureSession.stopRunning()
+        }
+    }
+}
