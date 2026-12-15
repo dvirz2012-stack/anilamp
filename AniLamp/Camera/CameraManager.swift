@@ -5,6 +5,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     
     let captureSession = AVCaptureSession()
     
+    private let detector = try? ObjectDetector()
     private let videoQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp.frames")
     private let sessionQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp")
     private let videoOutput = AVCaptureVideoDataOutput()
@@ -64,7 +65,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         }
         
         captureSession.addInput(videoInput)
-        print("[Camera] FOV: \(videoDevice.activeFormat.videoFieldOfView)")
+        // TODO: measure webcam FOV (Phase 4)
         
         guard captureSession.canAddOutput(videoOutput) else {
             print("[Camera] Can't add output")
