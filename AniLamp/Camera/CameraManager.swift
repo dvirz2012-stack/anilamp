@@ -13,6 +13,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     private var frameCount = 0
     
     @Published var isPermissionDenied = false
+    @Published var detections: [Detection] = []
     
     var isAuthorized: Bool {
         get async {
@@ -25,6 +26,14 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
             
             return isAuthorized
             
+        }
+    }
+    
+    override init() {
+        super.init()
+        detector?.onDetections = { [weak self] dets in
+            DispatchQueue.main.async { self?.detections = dets
+            }
         }
     }
         
@@ -82,6 +91,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
                 connection.isVideoMirrored = false
             }
         }
+        
         
         isConfigured = true
     }

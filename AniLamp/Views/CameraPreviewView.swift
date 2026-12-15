@@ -2,6 +2,7 @@ import AVFoundation
 import SwiftUI
 
 struct CameraPreviewView: NSViewRepresentable {
+    
     let session: AVCaptureSession
 
     func makeNSView(context: Context) -> NSView {

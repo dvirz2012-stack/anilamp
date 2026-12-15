@@ -7,6 +7,7 @@ class ObjectDetector {
     private let request: VNCoreMLRequest
     private var isBusy = false
     private let inferenceQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp.inference")
+    var onDetections: (([Detection]) -> Void)?
     
     init() throws {
         let mlConfig = MLModelConfiguration()
@@ -34,6 +35,7 @@ class ObjectDetector {
             let reqHandler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
             try? reqHandler.perform([self.request])
             guard let observations = self.request.results as? [VNRecognizedObjectObservation] else { return }
+            var found: [Detection] = []
             for obs in observations {
                 guard let top = obs.labels.first else { continue }
                 guard let group = LabelMap.createGroup(for: top.identifier) else { continue }
@@ -42,7 +44,9 @@ class ObjectDetector {
                 
                 let d = Detection(label: top.identifier, confidence: top.confidence, box: CGRect(x: b.origin.x, y: 1 - b.origin.y - b.height, width: b.width, height: b.height), group: group)
                 print("[Detector] \(d.label) \(d.confidence) \(d.group) \(d.box)")
+                found.append(d)
             }
+            self.onDetections?(found)
         }
     }
 }
