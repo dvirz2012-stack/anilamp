@@ -27,7 +27,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
             
         }
     }
-    
+        
     func setUpCaptureSession() async {
         guard await isAuthorized else {
             await MainActor.run {
@@ -87,6 +87,8 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     }
     
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        detector?.detect(pixelBuffer: pixelBuffer)
         frameCount += 1
         if frameCount % 30 == 0 {
             print("[Camera] frame: \(frameCount)")
