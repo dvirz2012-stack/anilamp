@@ -34,10 +34,11 @@ class ObjectDetector {
             guard let observations = self.request.results as? [VNRecognizedObjectObservation] else { return }
             for obs in observations {
                 guard let top = obs.labels.first else { continue }
+                guard let group = LabelMap.createGroup(for: top.identifier) else { continue }
                 let b = obs.boundingBox
                 
-                let d = Detection(label: top.identifier, confidence: top.confidence, box: CGRect(x: b.origin.x, y: 1 - b.origin.y - b.height, width: b.width, height: b.height))
-                print("[Detector] \(d.label) \(d.confidence)")
+                let d = Detection(label: top.identifier, confidence: top.confidence, box: CGRect(x: b.origin.x, y: 1 - b.origin.y - b.height, width: b.width, height: b.height), group: group)
+                print("[Detector] \(d.label) \(d.confidence) \(d.group) \(d.box)")
             }
         }
     }

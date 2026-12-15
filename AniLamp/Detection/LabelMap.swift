@@ -1,1 +1,20 @@
+enum DetectionGroup {
+    case animal
+    case vehicle
+    case person
+}
+
+class LabelMap {
+    static let animals: Set<String> = ["bird", "cat",  "cow", "elephant", "sheep", "bear", "zebra", "giraffe", "dog", "horse"]
+    static let vehicles: Set<String> = ["car", "truck", "motorbike", "bus", "bicycle"]
+    
+    static func createGroup(for label: String) -> DetectionGroup? {
+        
+        if animals.contains(label) { return .animal }
+        if vehicles.contains(label) { return .vehicle }
+        if label == "person" { return .person }
+        
+        return nil
+    }
+}
 
