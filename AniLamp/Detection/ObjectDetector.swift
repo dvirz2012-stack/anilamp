@@ -13,6 +13,8 @@ class ObjectDetector {
         mlConfig.computeUnits = .all
         let coreML = try AniLampDetection(configuration: mlConfig)
         let visionModel = try VNCoreMLModel(for: coreML.model)
+        let thresholds = try MLDictionaryFeatureProvider(dictionary: ["confidenceThreshold": 0.2, "iouThreshold": 0.45])
+        visionModel.featureProvider = thresholds
         let visionRequest: VNCoreMLRequest = VNCoreMLRequest(model: visionModel)
         visionRequest.imageCropAndScaleOption = .scaleFill
         self.request = visionRequest
@@ -35,6 +37,7 @@ class ObjectDetector {
             for obs in observations {
                 guard let top = obs.labels.first else { continue }
                 guard let group = LabelMap.createGroup(for: top.identifier) else { continue }
+                if top.confidence < LabelMap.minConfidence(for: group) { continue }
                 let b = obs.boundingBox
                 
                 let d = Detection(label: top.identifier, confidence: top.confidence, box: CGRect(x: b.origin.x, y: 1 - b.origin.y - b.height, width: b.width, height: b.height), group: group)

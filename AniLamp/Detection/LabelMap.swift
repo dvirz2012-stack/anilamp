@@ -16,5 +16,13 @@ class LabelMap {
         
         return nil
     }
+    
+    static func minConfidence(for group: DetectionGroup) -> Float {
+        switch group {
+            case .animal: 0.2
+            case .person: 0.45
+            case .vehicle: 0.45
+        }
+    }
 }
 
