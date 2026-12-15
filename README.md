@@ -156,8 +156,6 @@ More tests are planned for each phase: tape-measured distance tests (1, 3, 5 and
 
 ## Team
 
-*Team name, members and roles: to be added by the team.*
-
 | Name | Role |
 |---   |---   |
 |      |      |
