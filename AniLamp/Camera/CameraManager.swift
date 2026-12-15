@@ -1,13 +1,15 @@
 import AVFoundation
-import SwiftUI
 import Combine
 
-final class CameraManager: ObservableObject {
+final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+    
     let captureSession = AVCaptureSession()
     
+    private let videoQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp.frames")
     private let sessionQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp")
     private let videoOutput = AVCaptureVideoDataOutput()
     private var isConfigured = false
+    private var frameCount = 0
     
     @Published var isPermissionDenied = false
     
@@ -40,6 +42,8 @@ final class CameraManager: ObservableObject {
                 continuation.resume()
             }
         }
+        
+
     }
     
     private func configureSession() {
@@ -60,11 +64,15 @@ final class CameraManager: ObservableObject {
         }
         
         captureSession.addInput(videoInput)
-    
+        print("[Camera] FOV: \(videoDevice.activeFormat.videoFieldOfView)")
+        
         guard captureSession.canAddOutput(videoOutput) else {
             print("[Camera] Can't add output")
             return
         }
+        
+        videoOutput.setSampleBufferDelegate(self, queue: videoQueue)
+        
         captureSession.addOutput(videoOutput)
         videoOutput.alwaysDiscardsLateVideoFrames = true
         if let connection = videoOutput.connection(with: .video) {
@@ -75,6 +83,13 @@ final class CameraManager: ObservableObject {
         }
         
         isConfigured = true
+    }
+    
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        frameCount += 1
+        if frameCount % 30 == 0 {
+            print("[Camera] frame: \(frameCount)")
+        }
     }
     
     func startSession() {
