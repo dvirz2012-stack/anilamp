@@ -28,12 +28,17 @@ class ObjectDetector {
         
         inferenceQueue.async { [weak self] in
             guard let self else { return }
+            defer { self.lock.lock(); self.isBusy = false; self.lock.unlock() }
             let reqHandler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
             try? reqHandler.perform([self.request])
-            print("[Detector] results: \(self.request.results?.count ?? 0)")
-            self.lock.lock()
-            self.isBusy = false
-            self.lock.unlock()
+            guard let observations = self.request.results as? [VNRecognizedObjectObservation] else { return }
+            for obs in observations {
+                guard let top = obs.labels.first else { continue }
+                let b = obs.boundingBox
+                
+                let d = Detection(label: top.identifier, confidence: top.confidence, box: CGRect(x: b.origin.x, y: 1 - b.origin.y - b.height, width: b.width, height: b.height))
+                print("[Detector] \(d.label) \(d.confidence)")
+            }
         }
     }
 }

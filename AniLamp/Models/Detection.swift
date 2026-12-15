@@ -1,7 +1,8 @@
-//
-//  Detection.swift
-//  AniLamp
-//
-//  Created by משפחה on 14/12/2026.
-//
+import CoreGraphics
+
+struct Detection {
+    let label: String
+    let confidence: Float
+    let box: CGRect
+}
 
