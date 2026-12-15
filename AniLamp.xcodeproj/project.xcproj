@@ -35,6 +35,7 @@
             "Network/ControllerMessage.swift",
             "Profiles/AnimalProfile.swift",
             "Profiles/AnimalProfileStore.swift",
+            "Resources/ML/AniLampDetection.mlmodel",
             "Tracking/DistanceEstimator.swift",
             "Tracking/ObjectTracker.swift",
             "Tracking/ZoneGrid.swift",
