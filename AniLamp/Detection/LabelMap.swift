@@ -5,7 +5,7 @@ enum DetectionGroup {
 }
 
 class LabelMap {
-    static let animals: Set<String> = ["bird", "cat",  "cow", "elephant", "sheep", "bear", "zebra", "giraffe", "dog", "horse"]
+    static let animals: Set<String> = ["bird", "cat",  "cow", "elephant", "sheep", "bear", "zebra", "giraffe", "dog", "horse", "turtle"]
     static let vehicles: Set<String> = ["car", "truck", "motorbike", "bus", "bicycle"]
     
     static func createGroup(for label: String) -> DetectionGroup? {

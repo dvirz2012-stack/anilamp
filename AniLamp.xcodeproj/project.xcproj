@@ -36,6 +36,7 @@
             "Profiles/AnimalProfile.swift",
             "Profiles/AnimalProfileStore.swift",
             "Resources/ML/AniLampDetection.mlmodel",
+            "Tracking/CGRect+IoU.swift",
             "Tracking/DistanceEstimator.swift",
             "Tracking/ObjectTracker.swift",
             "Tracking/ZoneGrid.swift",
