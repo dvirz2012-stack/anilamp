@@ -3,6 +3,7 @@ import CoreGraphics
 final class ObjectTracker {
     private var tracks: [TrackedObject] = []
     private var nextID: Int = 1
+    private let maxMissed: Int = 15
     
     func update(with detections: [Detection]) -> [TrackedObject] {
         var pairs: [(t: Int, d: Int, score: CGFloat)] = []
@@ -42,6 +43,9 @@ final class ObjectTracker {
             tracks.append(TrackedObject(id: nextID, label: detections[d].label, group: detections[d].group, box: detections[d].box, trail: [CGPoint(x: detections[d].box.midX, y: detections[d].box.midY)], missedFrames: 0, age: 1))
             nextID += 1
         }
+        
+        tracks.removeAll { $0.missedFrames > maxMissed }
+
         return tracks
     }
 }

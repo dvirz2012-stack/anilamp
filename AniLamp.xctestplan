@@ -19,11 +19,10 @@
   },
   "testTargets" : [
     {
-      "enabled" : false,
       "target" : {
         "containerPath" : "container:AniLamp.xcodeproj",
-        "identifier" : "B1FA83C630D0267F0078DA86",
-        "name" : "AniLampUITests"
+        "identifier" : "B1279F4C30D2866500007BC9",
+        "name" : "AniLampTests"
       }
     }
   ],
