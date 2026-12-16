@@ -1,8 +1,47 @@
+import CoreGraphics
+
 final class ObjectTracker {
     private var tracks: [TrackedObject] = []
     private var nextID: Int = 1
     
     func update(with detections: [Detection]) -> [TrackedObject] {
+        var pairs: [(t: Int, d: Int, score: CGFloat)] = []
+        for t in tracks.indices {
+            for d in detections.indices {
+                if tracks[t].group != detections[d].group { continue }
+                
+                let iou = tracks[t].box.iou(detections[d].box)
+                let dc = detections[d].box
+                
+                let dist = hypot(tracks[t].center.x - dc.midX, tracks[t].center.y - dc.midY)
+                if iou < 0.25 && dist > 0.12 { continue }
+                var score = iou + 0.5 * (1 - dist / 0.12)
+                pairs.append((t, d, score))
+            }
+        }
+        pairs.sort { $0.score > $1.score }
+        var usedT = Set<Int>()
+        var usedD = Set<Int>()
+        
+        for p in pairs {
+            if usedT.contains(p.t) || usedD.contains(p.d) { continue }
+            
+            usedT.insert(p.t)
+            usedD.insert(p.d)
+            tracks[p.t].box = detections[p.d].box
+            tracks[p.t].trail.append(tracks[p.t].center)
+            tracks[p.t].missedFrames = 0
+            tracks[p.t].age += 1
+        }
+        
+        for t in tracks.indices where !usedT.contains(t) {
+            tracks[t].missedFrames += 1
+        }
+        
+        for d in detections.indices where !usedD.contains(d) {
+            tracks.append(TrackedObject(id: nextID, label: detections[d].label, group: detections[d].group, box: detections[d].box, trail: [CGPoint(x: detections[d].box.midX, y: detections[d].box.midY)], missedFrames: 0, age: 1))
+            nextID += 1
+        }
         return tracks
     }
 }

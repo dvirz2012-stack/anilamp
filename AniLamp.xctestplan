@@ -1,0 +1,31 @@
+{
+  "configurations" : [
+    {
+      "id" : "96B6ED3F-702F-4BBF-936D-653726F0D076",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:AniLamp.xcodeproj",
+      "identifier" : "B1FA83AF30D0267D0078DA86",
+      "name" : "AniLamp"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "enabled" : false,
+      "target" : {
+        "containerPath" : "container:AniLamp.xcodeproj",
+        "identifier" : "B1FA83C630D0267F0078DA86",
+        "name" : "AniLampUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
