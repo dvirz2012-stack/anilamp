@@ -6,6 +6,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     let captureSession = AVCaptureSession()
     
     private let detector = try? ObjectDetector()
+    private var tracker = ObjectTracker()
     private let videoQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp.frames")
     private let sessionQueue = DispatchQueue(label: "com.marsmonkeys.AniLamp")
     private let videoOutput = AVCaptureVideoDataOutput()
@@ -14,6 +15,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     
     @Published var isPermissionDenied = false
     @Published var detections: [Detection] = []
+    @Published var tracks: [TrackedObject] = []
     
     var isAuthorized: Bool {
         get async {
@@ -32,7 +34,10 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
     override init() {
         super.init()
         detector?.onDetections = { [weak self] dets in
-            DispatchQueue.main.async { self?.detections = dets
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.detections = dets
+                self.tracks = self.tracker.update(with: dets)
             }
         }
     }

@@ -7,21 +7,21 @@ struct ContentView: View {
             CameraPreviewView(session: camera.captureSession)
                 .aspectRatio(16.0/9.0, contentMode: .fit)
                 .overlay { Canvas { context, size in
-                    for d in camera.detections {
+                    for t in camera.tracks {
                         let rect = CGRect(
-                            x: d.box.origin.x * size.width,
-                            y: d.box.origin.y * size.height,
-                            width: d.box.width * size.width,
-                            height: d.box.height * size.height
+                            x: t.box.origin.x * size.width,
+                            y: t.box.origin.y * size.height,
+                            width: t.box.width * size.width,
+                            height: t.box.height * size.height
                         )
                         let color: Color
-                        switch d.group {
+                        switch t.group {
                             case .person: color = .green
                             case .animal: color = .red
                             case .vehicle: color = .orange
                         }
                         context.stroke(Path(rect), with: .color(color), lineWidth: 3)
-                        context.draw(Text(d.label).foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
+                        context.draw(Text("\(t.label) #\(t.id)").foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
                     }
                     
                 }}
