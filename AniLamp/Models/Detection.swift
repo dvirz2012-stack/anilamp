@@ -3,7 +3,7 @@ import CoreGraphics
 struct Detection {
     let label: String
     let confidence: Float
-    let box: CGRect
+    var box: CGRect
     let group: DetectionGroup
 }
 

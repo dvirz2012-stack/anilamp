@@ -26,4 +26,17 @@ import CoreGraphics
         
         #expect(res.isEmpty)
     }
+    
+    @Test func `feeding a person box 40 updates, trail gets capped.`() async throws {
+        let tracker = ObjectTracker()
+        var res: [TrackedObject] = []
+        var d = Detection(label: "person", confidence: 0.8, box: CGRect(x: 0.40, y: 0.40, width: 0.2, height: 0.4) , group: .person)
+        for i in 0..<40 {
+            res = tracker.update(with: [d])
+            d.box.origin.x = 0.40 + Double(i) * 0.001
+        }
+        
+        #expect(res.count == 1)
+        #expect(res.first!.trail.count == tracker.maxTrails)
+    }
 }

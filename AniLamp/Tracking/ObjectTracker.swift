@@ -4,6 +4,7 @@ final class ObjectTracker {
     private var tracks: [TrackedObject] = []
     private var nextID: Int = 1
     private let maxMissed: Int = 15
+    let maxTrails: Int = 30
     
     func update(with detections: [Detection]) -> [TrackedObject] {
         var pairs: [(t: Int, d: Int, score: CGFloat)] = []
@@ -16,7 +17,7 @@ final class ObjectTracker {
                 
                 let dist = hypot(tracks[t].center.x - dc.midX, tracks[t].center.y - dc.midY)
                 if iou < 0.25 && dist > 0.12 { continue }
-                var score = iou + 0.5 * (1 - dist / 0.12)
+                let score = iou + 0.5 * (1 - dist / 0.12)
                 pairs.append((t, d, score))
             }
         }
@@ -33,6 +34,8 @@ final class ObjectTracker {
             tracks[p.t].trail.append(tracks[p.t].center)
             tracks[p.t].missedFrames = 0
             tracks[p.t].age += 1
+            
+            if tracks[p.t].trail.count > maxTrails { tracks[p.t].trail.removeFirst() }
         }
         
         for t in tracks.indices where !usedT.contains(t) {
@@ -45,6 +48,7 @@ final class ObjectTracker {
         }
         
         tracks.removeAll { $0.missedFrames > maxMissed }
+
 
         return tracks
     }

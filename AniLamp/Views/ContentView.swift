@@ -8,6 +8,14 @@ struct ContentView: View {
                 .aspectRatio(16.0/9.0, contentMode: .fit)
                 .overlay { Canvas { context, size in
                     for t in camera.tracks {
+                        let pts = t.trail.suffix(30).map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
+                        let trail = Path { path in
+                            guard let first = pts.first else { return }
+                            path.move(to: first)
+                            for point in pts.dropFirst() { path.addLine(to: point) }
+
+                        }
+
                         let rect = CGRect(
                             x: t.box.origin.x * size.width,
                             y: t.box.origin.y * size.height,
@@ -22,6 +30,7 @@ struct ContentView: View {
                         }
                         context.stroke(Path(rect), with: .color(color), lineWidth: 3)
                         context.draw(Text("\(t.label) #\(t.id)").foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
+                        context.stroke(trail, with: .color(color), lineWidth: 2)
                     }
                     
                 }}
