@@ -35,7 +35,6 @@ import CoreGraphics
             res = tracker.update(with: [d])
             d.box.origin.x = 0.40 + Double(i) * 0.001
         }
-        
         #expect(res.count == 1)
         #expect(res.first!.trail.count == tracker.maxTrails)
     }

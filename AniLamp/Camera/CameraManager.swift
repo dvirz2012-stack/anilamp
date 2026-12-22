@@ -80,6 +80,7 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         
         captureSession.addInput(videoInput)
         // TODO: measure webcam FOV (Phase 4)
+
         
         guard captureSession.canAddOutput(videoOutput) else {
             print("[Camera] Can't add output")
@@ -105,9 +106,9 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         detector?.detect(pixelBuffer: pixelBuffer)
         frameCount += 1
-        if frameCount % 30 == 0 {
-            print("[Camera] frame: \(frameCount)")
-        }
+        // if frameCount % 30 == 0 {
+            // print("[Camera] frame: \(frameCount)")
+        // }
     }
     
     func startSession() {
