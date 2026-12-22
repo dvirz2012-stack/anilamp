@@ -15,7 +15,7 @@ struct ContentView: View {
                             for point in pts.dropFirst() { path.addLine(to: point) }
 
                         }
-
+                        let dist = DistanceEstimator.distanceCm(boxWidth: t.box.width, realWidthCm: LabelMap.typicalWidthCm(for: t.group))
                         let rect = CGRect(
                             x: t.box.origin.x * size.width,
                             y: t.box.origin.y * size.height,
@@ -29,7 +29,8 @@ struct ContentView: View {
                             case .vehicle: color = .orange
                         }
                         context.stroke(Path(rect), with: .color(color), lineWidth: 3)
-                        context.draw(Text("\(t.label) #\(t.id)").foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
+                        let distText = dist.map { String(format: " · %.1f m", $0 / 100) } ?? ""
+                        context.draw(Text("\(t.label) #\(t.id)\(distText)").foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
                         context.stroke(trail, with: .color(color), lineWidth: 2)
                     }
                     
