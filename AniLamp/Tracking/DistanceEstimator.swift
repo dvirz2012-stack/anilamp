@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 enum DistanceEstimator {
     static let focalLengthPx: Double = 1228
     static let frameWidthPx: Double = 1280
@@ -16,6 +17,13 @@ enum DistanceEstimator {
         let boxPx = boxHeight * frameHeightPx
         
         return focalLengthPx * realHeightCm / boxPx
+    }
+    
+    static func distanceCm(for box: CGRect, group: DetectionGroup) -> Double? {
+        if group == .person && box.minY > 0.02 && box.maxY < 0.98 {
+            return distanceCm(boxHeight: box.height, realHeightCm: LabelMap.typicalPersonHeight)
+        }
+        return distanceCm(boxWidth: box.width, realWidthCm: LabelMap.typicalWidthCm(for: group))
     }
 }
 
