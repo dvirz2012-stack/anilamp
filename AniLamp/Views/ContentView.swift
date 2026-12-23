@@ -8,6 +8,7 @@ struct ContentView: View {
                 .aspectRatio(16.0/9.0, contentMode: .fit)
                 .overlay { Canvas { context, size in
                     for t in camera.tracks {
+                        let dist = t.group == .person ? DistanceEstimator.distanceCm(boxHeight: t.box.height, realHeightCm: LabelMap.typicalPersonHeight) : DistanceEstimator.distanceCm(boxWidth: t.box.width, realWidthCm: LabelMap.typicalWidthCm(for: t.group))
                         let pts = t.trail.suffix(30).map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
                         let trail = Path { path in
                             guard let first = pts.first else { return }
@@ -15,7 +16,7 @@ struct ContentView: View {
                             for point in pts.dropFirst() { path.addLine(to: point) }
 
                         }
-                        let dist = DistanceEstimator.distanceCm(boxWidth: t.box.width, realWidthCm: LabelMap.typicalWidthCm(for: t.group))
+
                         let rect = CGRect(
                             x: t.box.origin.x * size.width,
                             y: t.box.origin.y * size.height,

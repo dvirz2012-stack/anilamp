@@ -20,4 +20,17 @@ struct DistanceEstimatorTests {
         
         #expect(DistanceEstimator.distanceCm(boxWidth: boxWidth, realWidthCm: realWidth) == nil)
     }
+    
+    @Test func `height is measured correctly.`() async throws {
+        let boxHeight: Double = 0.5
+        
+        let d = try #require(DistanceEstimator.distanceCm(boxHeight: boxHeight, realHeightCm: 170))
+        #expect(abs(d - 579.89) < 0.01)
+    }
+    
+    @Test func `zero height returns nil.`() async throws {
+        let boxHeight: Double = 0
+        
+        #expect(DistanceEstimator.distanceCm(boxHeight: boxHeight, realHeightCm: 170) == nil)
+    }
 }

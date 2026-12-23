@@ -5,6 +5,7 @@ enum DetectionGroup {
 }
 
 enum LabelMap {
+    static let typicalPersonHeight: Double = 170
     static let animals: Set<String> = ["bird", "cat",  "cow", "elephant", "sheep", "bear", "zebra", "giraffe", "dog", "horse", "turtle"]
     static let vehicles: Set<String> = ["car", "truck", "motorbike", "bus", "bicycle"]
     
@@ -27,8 +28,7 @@ enum LabelMap {
     
     static func typicalWidthCm(for group: DetectionGroup) -> Double {
         switch group {
-            case .animal: 4
-            
+            case .animal: 40
             case .person:  45
             case .vehicle: 180
         }
