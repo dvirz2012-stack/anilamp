@@ -9,6 +9,7 @@ struct TrackedObject {
     var missedFrames: Int
     var age: Int
     var center: CGPoint { CGPoint(x: box.midX, y: box.midY) }
+    var smoothedDistanceCm: Double?
 }
 
 

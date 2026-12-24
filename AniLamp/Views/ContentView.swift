@@ -8,7 +8,7 @@ struct ContentView: View {
                 .aspectRatio(16.0/9.0, contentMode: .fit)
                 .overlay { Canvas { context, size in
                     for t in camera.tracks {
-                        let dist = DistanceEstimator.distanceCm(for: t.box, group: t.group)
+                        let dist = t.smoothedDistanceCm
                         let pts = t.trail.suffix(30).map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
                         let trail = Path { path in
                             guard let first = pts.first else { return }

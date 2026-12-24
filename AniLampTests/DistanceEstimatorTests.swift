@@ -64,4 +64,17 @@ struct DistanceEstimatorTests {
         let expected = try #require(DistanceEstimator.distanceCm(boxWidth: 0.3, realWidthCm: LabelMap.typicalWidthCm(for: .vehicle)))
         #expect(abs(d - expected) < 0.01)
     }
+    
+    @Test func `if previous smoothing value is nil, and the new one is a real number, then its the new one.`() {
+        #expect(DistanceEstimator.smoothed(previous: nil, new: 100) == 100)
+    }
+    
+    @Test func `if previous smoothing value is a real number, and the new one is nil, then its the previous one.`() {
+        #expect(DistanceEstimator.smoothed(previous: 100, new: nil) == 100)
+    }
+    
+    @Test func `both smoothing values are real numbers, we get a real result.`() async throws {
+        let s = try #require(DistanceEstimator.smoothed(previous: 100, new: 200))
+        #expect(abs(s - 130) < 0.001)
+    }
 }

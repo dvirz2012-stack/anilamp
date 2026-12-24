@@ -4,6 +4,7 @@ enum DistanceEstimator {
     static let focalLengthPx: Double = 1228
     static let frameWidthPx: Double = 1280
     static let frameHeightPx: Double = 720
+    static let smoothingAlpha: Double = 0.3
     
     static func distanceCm(boxWidth: CGFloat, realWidthCm: Double) -> Double? {
         guard boxWidth > 0 else { return nil }
@@ -24,6 +25,13 @@ enum DistanceEstimator {
             return distanceCm(boxHeight: box.height, realHeightCm: LabelMap.typicalPersonHeight)
         }
         return distanceCm(boxWidth: box.width, realWidthCm: LabelMap.typicalWidthCm(for: group))
+    }
+    
+    static func smoothed(previous: Double?, new: Double?) -> Double? {
+        guard let new else { return previous }
+        guard let previous else { return new }
+        
+            return smoothingAlpha * new + (1 - smoothingAlpha) * previous
     }
 }
 

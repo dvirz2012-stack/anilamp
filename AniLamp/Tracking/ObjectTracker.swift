@@ -12,6 +12,7 @@ final class ObjectTracker {
             for d in detections.indices {
                 if tracks[t].group != detections[d].group { continue }
                 
+
                 let iou = tracks[t].box.iou(detections[d].box)
                 let dc = detections[d].box
                 
@@ -34,6 +35,7 @@ final class ObjectTracker {
             tracks[p.t].trail.append(tracks[p.t].center)
             tracks[p.t].missedFrames = 0
             tracks[p.t].age += 1
+            tracks[p.t].smoothedDistanceCm = DistanceEstimator.smoothed(previous: tracks[p.t].smoothedDistanceCm, new: DistanceEstimator.distanceCm(for: tracks[p.t].box, group: tracks[p.t].group))
             
             if tracks[p.t].trail.count > maxTrails { tracks[p.t].trail.removeFirst() }
         }
@@ -43,7 +45,7 @@ final class ObjectTracker {
         }
         
         for d in detections.indices where !usedD.contains(d) {
-            tracks.append(TrackedObject(id: nextID, label: detections[d].label, group: detections[d].group, box: detections[d].box, trail: [CGPoint(x: detections[d].box.midX, y: detections[d].box.midY)], missedFrames: 0, age: 1))
+            tracks.append(TrackedObject(id: nextID, label: detections[d].label, group: detections[d].group, box: detections[d].box, trail: [CGPoint(x: detections[d].box.midX, y: detections[d].box.midY)], missedFrames: 0, age: 1, smoothedDistanceCm: DistanceEstimator.distanceCm(for: detections[d].box, group: detections[d].group)))
             nextID += 1
         }
         
@@ -53,4 +55,3 @@ final class ObjectTracker {
         return tracks
     }
 }
-
