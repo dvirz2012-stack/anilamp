@@ -2,8 +2,13 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var camera = CameraManager()
+    
+    private var zoneGrid: [[Int]] {
+        ZoneGrid.counts(for: camera.tracks)
+    }
+    
     var body: some View {
-        ZStack {
+        HStack(alignment: .top) {
             CameraPreviewView(session: camera.captureSession)
                 .aspectRatio(16.0/9.0, contentMode: .fit)
                 .overlay { Canvas { context, size in
@@ -34,11 +39,10 @@ struct ContentView: View {
                         context.draw(Text("\(t.label) #\(t.id)\(distText)").foregroundStyle(color), at: CGPoint(x: rect.minX, y: rect.minY - 10), anchor: .leading)
                         context.stroke(trail, with: .color(color), lineWidth: 2)
                     }
-                    
                 }}
+                ZoneGridView(grid: zoneGrid).padding()
         }.task { await camera.setUpCaptureSession(); camera.startSession() }.onDisappear {
             camera.stopSession()
         }
     }
 }
-
