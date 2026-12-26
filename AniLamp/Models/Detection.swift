@@ -6,4 +6,3 @@ struct Detection {
     var box: CGRect
     let group: DetectionGroup
 }
-

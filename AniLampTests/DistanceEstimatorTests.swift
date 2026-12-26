@@ -58,7 +58,7 @@ struct DistanceEstimatorTests {
     }
     
     @Test func `distanceCm is calculated correctly for .vehicle.`() async throws {
-        let rect = CGRect(x: 0.2, y: 0.1, width: 0.3, height: 0.5)
+        let rect = CGRect(x: 0.2, y: 0.1, width:  0.3, height: 0.5)
         
         let d = try #require(DistanceEstimator.distanceCm(for: rect, group: .vehicle))
         let expected = try #require(DistanceEstimator.distanceCm(boxWidth: 0.3, realWidthCm: LabelMap.typicalWidthCm(for: .vehicle)))

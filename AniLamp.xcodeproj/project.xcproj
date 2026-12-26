@@ -29,6 +29,8 @@
             "Detection/ObjectDetector.swift",
             "Lighting/LightingEngine.swift",
             "Lighting/LightingMode.swift",
+            "Models/Column.swift",
+            "Models/DepthRow.swift",
             "Models/Detection.swift",
             "Models/ObjectGroup.swift",
             "Models/TrackedObject.swift",

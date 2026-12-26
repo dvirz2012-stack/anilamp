@@ -11,6 +11,3 @@ struct TrackedObject {
     var center: CGPoint { CGPoint(x: box.midX, y: box.midY) }
     var smoothedDistanceCm: Double?
 }
-
-
-
