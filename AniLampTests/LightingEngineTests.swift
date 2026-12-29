@@ -21,4 +21,14 @@ struct LightingEngineTests {
         
         #expect(ModeDecider.decide(tracks: tracks) == LightingState(brightness: 70, mode: .green))
     }
+    
+    @Test func `the nearest person wins.`() {
+        let tracks: [TrackedObject] = [
+            TestHelpers.makeTrack(group: .person, distance: 1000, midX: 0.5, label: "person"),
+            TestHelpers.makeTrack(group: .person, distance: 500, midX: 0.6, label: "person"),
+            TestHelpers.makeTrack(group: .person, distance: 200, midX: 0.2, label: "person")
+        ]
+        
+        #expect(ModeDecider.decide(tracks: tracks) == LightingState(brightness: 100, mode: .green))
+    }
 }
