@@ -42,4 +42,12 @@ struct LightingEngineTests {
         
         #expect(engine.shownBrightness == 15)
     }
+    
+    @Test func `one step up each update.`() {
+        let engine = LightingEngine()
+        
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: Date.now)
+        
+        #expect(engine.shownBrightness == 20)
+    }
 }
