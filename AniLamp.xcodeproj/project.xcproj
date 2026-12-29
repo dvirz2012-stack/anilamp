@@ -12,8 +12,18 @@
   },
   "files": [
     { "path": "AniLamp.xctestplan" },
-    { "kind": "folder", "path": "AniLampTests" },
     {
+      "kind": "folder",
+      "path": "AniLampTests",
+      "membership-exceptions": [
+        {
+          "target": "AniLampTests",
+          "inclusions": [
+            "Helpers/TestHelpers.swift",
+          ],
+        },
+      ],
+    }, {
       "kind": "folder",
       "path": "AniLamp",
       "membership-exceptions": [

@@ -6,7 +6,7 @@ enum LightingMode {
     case softMiddle
 }
 
-struct LightingState {
+struct LightingState: Equatable {
     let brightness: Int
     let mode: LightingMode
 }
