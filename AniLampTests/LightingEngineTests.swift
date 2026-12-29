@@ -36,4 +36,10 @@ struct LightingEngineTests {
         let tracks = groups.map { TestHelpers.makeTrack(group: $0, distance: 500, midX: 0.5, label: "x") }
         #expect(ModeDecider.decide(tracks: tracks) == expected)
     }
+    
+    @Test func `shown brightness starts at 15.`() {
+        let engine = LightingEngine()
+        
+        #expect(engine.shownBrightness == 15)
+    }
 }

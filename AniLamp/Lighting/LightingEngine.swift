@@ -8,7 +8,10 @@ final class LightingEngine {
     static let holdSeconds: Double = 2.0
     
     func update(target: LightingState, now: Date) {
+        let diff = Double(target.brightness) - shownBrightness
+        let diffLim = min(max(diff, -Self.rampStep), Self.rampStep)
         
+        shownBrightness += diffLim
     }
 }
 
