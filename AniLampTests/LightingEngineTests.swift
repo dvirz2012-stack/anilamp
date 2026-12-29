@@ -31,4 +31,9 @@ struct LightingEngineTests {
         
         #expect(ModeDecider.decide(tracks: tracks) == LightingState(brightness: 100, mode: .green))
     }
+    
+    @Test(arguments: [([DetectionGroup.animal], LightingState(brightness: 8, mode: .redEco)), ([.vehicle], LightingState(brightness: 60, mode: .amber)), ([.animal, .person], LightingState(brightness: 30, mode: .softMiddle))]) func `lighting for animals + vehicles + animals & people measured correctly.`(groups: [DetectionGroup], expected: LightingState) {
+        let tracks = groups.map { TestHelpers.makeTrack(group: $0, distance: 500, midX: 0.5, label: "x") }
+        #expect(ModeDecider.decide(tracks: tracks) == expected)
+    }
 }
