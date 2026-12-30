@@ -45,9 +45,50 @@ struct LightingEngineTests {
     
     @Test func `one step up each update.`() {
         let engine = LightingEngine()
+        let now = Date(timeIntervalSince1970: 0)
         
-        engine.update(target: LightingState(brightness: 100, mode: .green), now: Date.now)
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: now)
         
         #expect(engine.shownBrightness == 20)
+    }
+    
+    @Test func `update reaches target exactly.`() {
+        let engine = LightingEngine(startBrightness: 45)
+        let now = Date(timeIntervalSince1970: 0)
+
+        for _ in 0..<20 {
+            engine.update(target: LightingState(brightness: 100, mode: .green), now: now)
+        }
+        
+        #expect(engine.shownBrightness == 100)
+    }
+    
+    @Test func `update ramps down correctly.`() {
+        let engine = LightingEngine(startBrightness: 100)
+        let now = Date(timeIntervalSince1970: 0)
+        
+        for _ in 0..<20 {
+            engine.update(target: LightingState(brightness: 45, mode: .green), now: now)
+        }
+        
+        #expect(engine.shownBrightness == 45)
+    }
+    
+    @Test func `small target, no overshooting.`() {
+        let engine = LightingEngine(startBrightness: 45)
+        let now = Date(timeIntervalSince1970: 0)
+        
+        engine.update(target: LightingState(brightness: 47, mode: .green), now: now)
+        
+        #expect(engine.shownBrightness == 47)
+    }
+    
+    @Test func `already at target, 1 update.`() {
+        let engine = LightingEngine(startBrightness: 45)
+        let now = Date(timeIntervalSince1970: 0)
+        
+        engine.update(target: LightingState(brightness: 45, mode: .green), now: now)
+        
+        #expect(engine.shownBrightness == 45)
     }
 }
