@@ -91,4 +91,26 @@ struct LightingEngineTests {
         
         #expect(engine.shownBrightness == 45)
     }
+    
+    @Test func `fresh engine, idle stays idle.`() {
+        let engine = LightingEngine(startBrightness: 15)
+        let now = Date(timeIntervalSince1970: 0)
+
+        engine.update(target: LightingState(brightness: 15, mode: .idle), now: now)
+        
+        #expect(engine.shownBrightness == 15)
+        #expect(engine.mode == .idle)
+    }
+    
+    @Test(arguments: [(1.9, LightingMode.green), (2.1, LightingMode.idle)])
+    func `idle holds until 2 seconds pass.`(seconds: Double, expected: LightingMode) {
+        let engine = LightingEngine(startBrightness: 15)
+        let now = Date(timeIntervalSince1970: 0)
+        
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: now)
+        engine.update(target: LightingState(brightness: 15, mode: .idle), now: now.addingTimeInterval(seconds))
+        
+        #expect(engine.mode == expected)
+        
+    }
 }
