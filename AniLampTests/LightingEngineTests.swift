@@ -113,4 +113,23 @@ struct LightingEngineTests {
         #expect(engine.mode == expected)
         
     }
+    
+    @Test func `object seen again during the hold, 2 s countdown starts again.`() {
+        let engine = LightingEngine(startBrightness: 15)
+        let t0 = Date(timeIntervalSince1970: 0)
+        let t1 = t0.addingTimeInterval(1.5)
+        let t2 = t0.addingTimeInterval(3.0)
+        let t3 = t0.addingTimeInterval(3.6)
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: t0)
+    
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: t1)
+        
+        engine.update(target: LightingState(brightness: 15, mode: .idle), now: t2)
+        
+        #expect(engine.mode == .green)
+        
+        engine.update(target: LightingState(brightness: 15, mode: .idle), now: t3)
+        
+        #expect(engine.mode == .idle)
+    }
 }
