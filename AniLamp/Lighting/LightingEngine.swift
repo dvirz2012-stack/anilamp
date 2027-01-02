@@ -1,5 +1,6 @@
 import Foundation
 
+@Observable
 final class LightingEngine {
     private(set) var shownBrightness: Double = 15
     private(set) var mode: LightingMode = .idle

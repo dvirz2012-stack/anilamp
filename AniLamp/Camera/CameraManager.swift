@@ -4,6 +4,7 @@ import Combine
 final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     
     let captureSession = AVCaptureSession()
+    let lightingEngine = LightingEngine()
     
     private let detector = try? ObjectDetector()
     private var tracker = ObjectTracker()
@@ -38,6 +39,8 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
                 guard let self else { return }
                 self.detections = dets
                 self.tracks = self.tracker.update(with: dets)
+                let state = ModeDecider.decide(tracks: self.tracks)
+                self.lightingEngine.update(target: state, now: Date())
             }
         }
     }
