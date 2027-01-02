@@ -132,4 +132,17 @@ struct LightingEngineTests {
         
         #expect(engine.mode == .idle)
     }
+    
+    @Test func `updates brightness correctly during hold.`() {
+        let engine = LightingEngine(startBrightness: 15)
+        let t0 = Date(timeIntervalSince1970: 0)
+        let t1 = t0.addingTimeInterval(1.0)
+        
+        engine.update(target: LightingState(brightness: 100, mode: .green), now: t0)
+        #expect(engine.shownBrightness == 20)
+        
+        engine.update(target: LightingState(brightness: 15, mode: .idle), now: t1)
+        #expect(engine.shownBrightness == 25)
+        #expect(engine.mode == .green)
+    }
 }
